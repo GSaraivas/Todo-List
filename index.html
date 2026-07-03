@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Avançado — sua lista, sem enfeite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <main class="page">
+        <div class="notebook">
+            <div class="spine" aria-hidden="true">
+                <span class="spine-dot"></span>
+                <span class="spine-dot"></span>
+                <span class="spine-dot"></span>
+                <span class="spine-dot"></span>
+                <span class="spine-dot"></span>
+                <span class="spine-dot"></span>
+            </div>
+
+            <div class="sheet">
+                <header class="masthead">
+                    <div class="masthead-text">
+                        <h1>Todo Avançado</h1>
+                        <p class="tagline">sua lista, sem enfeite</p>
+                    </div>
+                    <div class="counter" id="todo-counter" aria-live="polite">
+                        <span id="counter-value">00</span>
+                        <span class="counter-label">tarefas</span>
+                    </div>
+                </header>
+
+                <form id="todo-form" class="entry-form">
+                    <label for="todo-input" class="field-label">Adicione sua tarefa</label>
+                    <div class="form-control">
+                        <input type="text" id="todo-input" placeholder="O que você vai fazer?" autocomplete="off">
+                        <button type="submit" aria-label="Adicionar tarefa">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p class="inline-message" id="form-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <form id="edit-form" class="entry-form hide">
+                    <label for="edit-input" class="field-label">Edite a sua tarefa</label>
+                    <div class="form-control">
+                        <input type="text" id="edit-input" autocomplete="off">
+                        <button type="submit" aria-label="Salvar edição">
+                            <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button type="button" id="cancel-edit-btn">Cancelar edição</button>
+                </form>
+
+                <div class="toolbar">
+                    <div id="search">
+                        <label for="search-input" class="field-label">Pesquisar</label>
+                        <form role="search">
+                            <input type="text" id="search-input" placeholder="Buscar por título">
+                            <button id="erase-button" type="button" aria-label="Limpar busca">
+                                <i class="fa-solid fa-delete-left" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div id="filter">
+                        <label for="filter-select" class="field-label">Filtrar</label>
+                        <select id="filter-select">
+                            <option value="all">Todas</option>
+                            <option value="done">Concluídas</option>
+                            <option value="todo">A fazer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <ul id="todo-list" aria-live="polite"></ul>
+
+                <p class="empty-state hide" id="empty-state">
+                    <i class="fa-regular fa-note-sticky" aria-hidden="true"></i>
+                    A página está em branco. Escreva a primeira tarefa acima.
+                </p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
